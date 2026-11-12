@@ -142,7 +142,8 @@
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
 {% endif %}
 
-{% if site.og_image %}
+{%- comment -%} 个人站点：只有声明为机构时才输出 Organization，否则会和上面的 Person 冲突 {%- endcomment -%}
+{% if site.og_image and site.social.type == "Organization" %}
   <script type="application/ld+json">
     {
       "@context": "http://schema.org",
