@@ -92,3 +92,6 @@ html[data-theme="dark"] #site-nav .mega__group--chips .mega__list a { background
   #site-nav .hidden-links .mega__list a { padding: .5rem .6rem !important; }
   #site-nav .hidden-links .masthead__submenu--mega[open] > .masthead__submenu-toggle { color: var(--global-link-color); }
 }
+
+/* 页脚内联图标（替代 Font Awesome，省掉字体下载） */
+.page__footer-follow .footer-icon { width: 1em; height: 1em; vertical-align: -0.125em; margin-right: .25em; }

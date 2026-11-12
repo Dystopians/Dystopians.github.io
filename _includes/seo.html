@@ -95,6 +95,18 @@
       "@type" : "{% if site.social.type %}{{ site.social.type }}{% else %}Person{% endif %}",
       "name" : "{{ site.social.name | default: site.name }}",
       "url" : {{ seo_url | jsonify }},
+      {%- if site.author.avatar %}
+      "image" : {{ site.author.avatar | prepend: "/images/" | absolute_url | jsonify }},
+      {%- endif %}
+      {%- if site.social.job_title %}
+      "jobTitle" : {{ site.social.job_title | jsonify }},
+      {%- endif %}
+      {%- if site.social.works_for %}
+      "worksFor" : { "@type" : "Organization", "name" : {{ site.social.works_for | jsonify }} },
+      {%- endif %}
+      {%- if site.social.alumni_of %}
+      "alumniOf" : [{% for s in site.social.alumni_of %}{ "@type" : "CollegeOrUniversity", "name" : {{ s | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      {%- endif %}
       "sameAs" : {{ site.social.links | jsonify }}
     }
   </script>
@@ -117,7 +129,7 @@
 <!-- Open Graph protocol data (https://ogp.me/), used by social media -->
 <meta property="og:locale" content="{{ site.locale | default: "en" }}">
 <meta property="og:site_name" content="{{ site.title }}"> 
-<meta property="og:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
+<meta property="og:title" content="{{ seo_title | default: page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
 {% if page.date %}
   <meta property="og:type" content="article">
 {% endif %}

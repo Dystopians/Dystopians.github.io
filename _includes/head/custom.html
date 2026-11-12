@@ -6,7 +6,8 @@
 <link rel="stylesheet" href="{{ '/assets/css/site-nav.css' | relative_url }}"/>
 
 <!-- Support for Academicons -->
-<link rel="stylesheet" href="{{ '/assets/css/academicons.css' | relative_url }}"/>
+{%- assign _a = site.author -%}
+{% if _a.academia or _a.arxiv or _a.impactstory or _a.inspire or _a.pubmed or _a.scopus or _a.semantic %}<link rel="stylesheet" href="{{ '/assets/css/academicons.css' | relative_url }}"/>{% endif %}
 
 {% if page.url == "/treehole/" %}
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -12,16 +12,22 @@ title_logos:
     alt: Wuhan University
     href: https://www.whu.edu.cn/
     variant: seal
+    width: 128
+    height: 128
   - src: /images/logos/usc-seal.png
     dark_src: /images/logos/usc-seal-dark.png
     alt: University of Southern California
     href: https://www.usc.edu/
     variant: seal
+    width: 128
+    height: 128
   - src: /images/logos/tiktok-wordmark-light.svg
     dark_src: /images/logos/tiktok-wordmark-dark.svg
     alt: TikTok
     href: https://www.tiktok.com/
     variant: wide
+    width: 1852
+    height: 450
 ---
 {% include base_path %}
 <h2 id="about">About</h2>

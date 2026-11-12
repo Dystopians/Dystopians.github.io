@@ -24,9 +24,9 @@
                         {% for group in link.groups %}
                           {% if group.column == col %}
                             <section class="mega__group{% if group.compact %} mega__group--chips{% endif %}">
-                              <h4 class="mega__title">
+                              <p class="mega__title">
                                 {% if group.url %}<a href="{{ base_path }}{{ group.url }}">{{ group.title }}</a><a class="mega__all" href="{{ base_path }}{{ group.url }}">全部 →</a>{% else %}{{ group.title }}{% endif %}
-                              </h4>
+                              </p>
                               <ul class="mega__list">
                                 {% for item in group.items %}
                                   <li><a href="{{ base_path }}{{ item.url }}"><span class="mega__name">{{ item.title }}</span>{% if item.note %}<span class="mega__note">{{ item.note }}</span>{% endif %}</a></li>
