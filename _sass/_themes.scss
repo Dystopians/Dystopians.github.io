@@ -54,6 +54,8 @@ $medium                     : 768px !default;
 $medium-wide                : 900px !default;
 $large                      : 925px !default;
 $x-large                    : 1280px !default;
+/* 宽屏下导航、正文、页脚共用的版心宽度：侧栏 238 + 间距 + 正文约 800 */
+$site-max-width             : 1100px !default;
 
 /* ==========================================================================
    Grid

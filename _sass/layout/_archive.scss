@@ -166,8 +166,19 @@
   margin: 0;
   border-bottom: 0;
   font-family: $sans-serif-narrow;
-  font-size: $type-size-4;
-  line-height: 1.28;
+  font-size: 1.08em;
+  line-height: 1.35;
+}
+
+/* 标题比章节标题小一号，下划线只在悬停时出现 */
+.page__content .pub__title a {
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
 }
 
 .pub__title a,
@@ -256,12 +267,20 @@
 }
 
 @include breakpoint(max-width $small) {
+  /* 手机上图在上、文字在下，文字栏用满卡片宽度 */
   .pub {
-    grid-template-columns: 5.9rem minmax(0, 1fr);
-    gap: 0.72rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
     margin: 0.85rem 0;
-    padding: 0.78rem;
+    padding: 0.9rem;
     border-radius: 14px;
+  }
+
+  .pub__thumb {
+    width: auto;
+    max-width: 100%;
+    max-height: 11.5rem;
+    margin: 0 auto;
   }
 
   .pub--text-only {
@@ -282,19 +301,19 @@
   }
 
   .pub__title {
-    font-size: 0.95rem;
+    font-size: 1.02rem;
     line-height: 1.34;
   }
 
   .pub__authors {
-    margin-top: 0.34rem;
-    font-size: 0.78rem;
-    line-height: 1.46;
+    margin-top: 0.36rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
   }
 
   .pub__venue {
-    margin-top: 0.28rem;
-    font-size: 0.72rem;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
     line-height: 1.42;
   }
 
@@ -312,9 +331,7 @@
 
 @media (max-width: 360px) {
   .pub {
-    grid-template-columns: 4.85rem minmax(0, 1fr);
-    gap: 0.55rem;
-    padding: 0.7rem;
+    padding: 0.75rem;
   }
 
   .pub__links {
