@@ -348,9 +348,9 @@ html[data-theme="dark"] .clustrmaps-embed {
   min-width: 0;
   margin-bottom: 0.15rem !important;
   font-family: $sans-serif !important;
-  font-size: $type-size-6 !important;
+  font-size: 0.82em !important;
   font-weight: 400 !important;
-  line-height: 1.22 !important;
+  line-height: 1.3 !important;
 }
 
 .author__urls .author__meta-line {
@@ -412,20 +412,9 @@ html[data-theme="dark"] .clustrmaps-embed {
   height: 100%;
 }
 
-.author__urls .author__meta-icon--scholar {
-  color: #4285f4 !important;
-}
-
-.author__urls .author__meta-icon--orcid {
-  color: #a6ce39 !important;
-}
-
-.author__urls .author__meta-icon--github {
-  color: #181717 !important;
-}
-
-html[data-theme="dark"] .author__urls .author__meta-icon--github {
-  color: #e5e7eb !important;
+/* 图标统一用浅文字色，悬停时随文字一起变成链接色 */
+.author__urls .author__meta-item > a.author__meta-line:hover .author__meta-icon {
+  color: var(--global-link-color) !important;
 }
 
 .author__urls .author__meta-line i.fas,

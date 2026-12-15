@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: "Peilin Cai's Personal Website"
+title: "Teaching models to perceive and generate the real world"
 excerpt: "Machine Learning Engineer at TikTok. M.S. in Computer Science, USC. Research on computer vision, large language models, and multimodal generation."
 seo_title: "Peilin Cai — Machine Learning Engineer"
 author_profile: true
@@ -14,6 +14,7 @@ title_logos:
     variant: seal
     width: 128
     height: 128
+    caption: WHU
   - src: /images/logos/usc-seal.png
     dark_src: /images/logos/usc-seal-dark.png
     alt: University of Southern California
@@ -21,6 +22,7 @@ title_logos:
     variant: seal
     width: 128
     height: 128
+    caption: USC · M.S.
   - src: /images/logos/tiktok-wordmark-light.svg
     dark_src: /images/logos/tiktok-wordmark-dark.svg
     alt: TikTok
@@ -28,6 +30,7 @@ title_logos:
     variant: wide
     width: 1852
     height: 450
+    caption: MLE
 ---
 {% include base_path %}
 <h2 id="about">About</h2>
@@ -37,7 +40,7 @@ title_logos:
 I am a Machine Learning Engineer at TikTok. I earned my M.S. in Computer Science from the University of Southern California (USC), where I conducted research at the [Graphics & Vision Lab](https://usc-gvl.github.io/) (advisor: [Prof. Yue Wang](https://yuewang.xyz/)). My research spans computer vision (CV), large language models (LLMs), and multimodal generation, with a focus on 3D reconstruction from sparse observations, controllable generative rendering, and embodied navigation.
 
 <div class="about-card-grid">
-  <details class="about-card">
+  <details class="about-card" open>
     <summary>
       <span class="about-card__eyebrow">Research Vision</span>
       <span class="about-card__title">Perception, generation, and grounded world models</span>
@@ -72,7 +75,6 @@ I am a Machine Learning Engineer at TikTok. I earned my M.S. in Computer Science
 </div>
 
 
-<hr />
 
 <h2 id="publications">Publications</h2>
 
@@ -81,7 +83,6 @@ I am a Machine Learning Engineer at TikTok. I earned my M.S. in Computer Science
   {% include archive-single-publication.html %}
 {% endfor %}
 
-<hr />
 
 {% comment %}
 Talks, Teaching, Portfolio, and Blog sections temporarily disabled.
@@ -90,10 +91,12 @@ Talks, Teaching, Portfolio, and Blog sections temporarily disabled.
 <h2 id="cv">CV</h2>
 <div class="cv-link-grid">
   <a class="cv-link-card" href="{{ '/CV/Peilin_Cai_CV_en.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <span class="cv-link-card__tag">PDF ↗</span>
     <span class="cv-link-card__eyebrow">Curriculum Vitae</span>
     <span class="cv-link-card__title">English CV</span>
   </a>
   <a class="cv-link-card" href="{{ '/CV/Peilin_Cai_CV_cn.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <span class="cv-link-card__tag">PDF ↗</span>
     <span class="cv-link-card__eyebrow">Resume</span>
     <span class="cv-link-card__title">中文简历</span>
   </a>

@@ -46,8 +46,8 @@
 
 .page__title {
   margin-top: 0;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 
   & + .page__meta {
     margin-top: 0.05rem;
@@ -72,6 +72,8 @@
 
 .page__title-logo-link {
   display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
   align-items: center;
   justify-content: center;
   color: inherit;
@@ -108,6 +110,16 @@
 
 .page__title-logo-image--dark-theme {
   display: none;
+}
+
+.page__title-logo-caption {
+  font-family: $sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--global-text-color-light);
 }
 
 .page__title-logo-badge {
@@ -248,6 +260,7 @@ html[data-theme="dark"] .about-card {
 }
 
 .cv-link-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -271,6 +284,17 @@ html[data-theme="dark"] .cv-link-card {
   background: rgba(15, 23, 42, 0.82);
 }
 
+.cv-link-card__tag {
+  position: absolute;
+  top: 0.95rem;
+  right: 1.1rem;
+  font-family: $sans-serif;
+  font-size: $type-size-7;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--global-link-color);
+}
+
 .cv-link-card__eyebrow {
   font-family: $sans-serif;
   font-size: $type-size-7;
@@ -291,7 +315,7 @@ html[data-theme="dark"] .cv-link-card {
 .page__content {
 
   h2 {
-    margin-top: 2rem;
+    margin-top: 2.75rem;
     padding-bottom: 0.65em;
     border-bottom: 1px solid var(--global-border-color);
   }

@@ -17,11 +17,11 @@
   <div class="author__content">
     <p class="author__name">{{ author.name }}</p>
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-    {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
+    {% if author.bio %}<p class="author__bio">{{ author.bio | replace: " · ", "&nbsp;· " }}</p>{% endif %}
   </div>
 
   <div class="author__urls-wrapper">
-    <button class="btn btn--inverse">Follow</button>
+    <button class="btn btn--inverse">Links</button>
     <ul class="author__urls">
       <!-- Font Awesome icons / Biographic information  -->
       {% if author.location %}
@@ -30,9 +30,7 @@
       {% if author.employer %}
         <li class="author__desktop author__meta-item"><span class="author__meta-line">{% include author-icon.html name="university" %}<span class="author__meta-label">{{ author.employer }}</span></span></li>
       {% endif %}
-      {% if author.uri %}
-        <li class="author__meta-item"><a class="author__meta-line" href="{{ author.uri }}">{% include author-icon.html name="link" %}<span class="author__meta-label">{{ site.data.ui-text[site.locale].website_label | default: "Website" }}</span></a></li>
-      {% endif %}
+      {%- comment -%} author.uri 就是本站，侧栏里再链一次没意义；字段留着给结构化数据用 {%- endcomment -%}
       {% if author.email %}
         <li class="author__meta-item"><a class="author__meta-line" href="mailto:{{ author.email }}">{% include author-icon.html name="email" %}<span class="author__meta-label">{{ site.data.ui-text[site.locale].email_label | default: "Email" }}</span></a></li>
       {% endif %}
