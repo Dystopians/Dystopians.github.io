@@ -18,7 +18,16 @@ Train: the inverted Las Meninas image was supplied by the artist.
 
 Three.js r160 © Three.js Authors, MIT. See LICENSE-three.txt.
 
-Silent projection based on the supplied painting.
+Cinema / A fondo — Jorge Luis Borges, TVE, 26 May 1980.
+Interviewer: Joaquín Soler Serrano. Interviewee: Jorge Luis Borges.
+RTVE archive: https://www.rtve.es/play/videos/a-fondo/entrevista-jorge-luis-borges-fondo-1980/1058440/
+Source copy: https://archive.org/details/30anossinjorgeluisborges
+The uploaded item is marked CC BY-NC-ND 4.0. https://creativecommons.org/licenses/by-nc-nd/4.0/
+The site owner obtained separate permission for public use of this edited excerpt. No redistribution rights are granted here.
+Source interval 02:25.30–03:21.30 of that copy. Reframed without the corner ident,
+monochrome, soft focus, 10 fps. Picture dissolve and crossfaded source room tone at the loop.
+Gate, dust and grain during projection. Projector filtering and room echo rendered in advance.
+No synthetic voice or generated interview footage.
 The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -823,12 +832,83 @@ function develop(r){
  renderer.setRenderTarget(null);renderer.render(grade,postCamera)
 }
 
-// The public installation projects a silent sequence of details on the canvas.
-const reelTexture=pictureTexture("assets/meninas.webp");
-let projecting=false;
-function projectReel(on){projecting=on&&!document.hidden}
-function rewindReel(){projecting=false}
-function filmPlaying(){return projecting&&!!reelTexture.image}
+// The reel carries a 10 fps monochrome image and uninterrupted speech.
+// Projector colour and echoes are baked into projector.mp4 by projector.cjs.
+const reel=document.createElement('video');
+reel.playsInline=true;reel.loop=true;reel.muted=true;reel.preload='auto';
+const reelSource="assets/projector.mp4";
+if(siteBuild){
+ assetBytes(reelSource,'high').then(data=>{
+   reel.src=URL.createObjectURL(new Blob([data],{type:'video/mp4'}));
+   startReel()
+ }).catch(e=>console.error('Reel',e))
+}else reel.src=reelSource;
+const reelTexture=new T.VideoTexture(reel);
+reelTexture.minFilter=reelTexture.magFilter=T.LinearFilter;
+let soundUnlocked=false,playing=false,volumeFrame=0;
+// The projector runs independently of the listener. Only the cinema is audible.
+function roomGain(){
+ if(room!==9||!playing||ending.frozen)return 0;
+ return .12+.082*clamp((5.3-camera.position.z)/9.8,0,1)
+}
+function startReel(){
+ // R can pause and restart before the previous play promise settles.
+ // Use the element's current state, not a pending flag from the old request.
+ if(playing&&reel.src&&reel.paused)reel.play().catch(()=>{})
+}
+// Only gain changes with distance. Opening an audio device and a DSP graph
+// in the first movement event can block the browser for over 100 ms.
+function unlockReel(){
+ if(soundUnlocked&&!reel.paused)return;
+ soundUnlocked=true;
+ if(playing){setSpeaker(roomGain()*(1-damage.value));startReel()}
+}
+let targetVolume=0,lastVolumeTime=0;
+function fadeSpeaker(now){
+ volumeFrame=0;
+ const delta=targetVolume-reel.volume;
+ const step=1-Math.exp(-Math.max(1,now-lastVolumeTime)/160);
+ lastVolumeTime=now;
+ const old=reel.volume;
+ reel.volume=Math.abs(delta)<.003?targetVolume:old+delta*step;
+ if(reel.volume!==old&&reel.volume!==targetVolume)volumeFrame=requestAnimationFrame(fadeSpeaker)
+}
+function setSpeaker(gain){
+ // The file contains the original filter chain rendered at 0.17 gain.
+ const next=soundUnlocked?clamp(gain/.17,0,1):0;
+ if(!next){
+   if(volumeFrame)cancelAnimationFrame(volumeFrame);
+   targetVolume=volumeFrame=0;
+   if(!reel.muted)reel.muted=true;
+   return
+ }
+ if(reel.muted){
+   reel.volume=0;reel.muted=false;
+   if(reel.volume!==0)return // devices with hardware-only volume
+ }
+ if(Math.abs(next-targetVolume)<.002)return;
+ targetVolume=next;
+ if(!volumeFrame){
+   lastVolumeTime=performance.now();
+   volumeFrame=requestAnimationFrame(fadeSpeaker)
+ }
+}
+function projectReel(on,fault){
+ const wanted=on&&!document.hidden;
+ if(wanted!==playing){
+   playing=wanted;
+   if(playing)startReel();else reel.pause()
+ }
+ setSpeaker(wanted?roomGain()*(1-fault):0)
+}
+function rewindReel(){
+ projectReel(false,0);
+ if(reel.readyState>0)reel.currentTime=0
+}
+for(const ev of ['keydown','pointerdown'])window.addEventListener(ev,unlockReel,{capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)projectReel(false,0)});
+function filmPlaying(){return !reel.paused&&reel.readyState>=2}
+
 // Shared index/vertex buffers. An unbroken run of visible blocks takes only
 // one draw call, even when it crosses several spatial cells.
 function blockMesh(geo,material,blocks,order=0){
@@ -2092,26 +2172,11 @@ if(id===9){
       vec2 uv=st+vec2(.00155*sin(frame*27.3),.00275*sin(frame*47.));
       vec2 q=st-.5;
       uv+=q*dot(q,q)*.036;
-      #ifdef LANTERN
-      // Follow the dog, the suspended court and finally the lighted doorway.
-      float phase=mod(frame,480.)/120.;
-      float drift=smoothstep(.0,1.,fract(phase));
-      vec2 center=vec2(.69,.167);
-      float width=.55;
-      if(phase<1.){center.x-=.34*drift;}
-      else if(phase<2.){center=vec2(.44,.21);width=.86-.11*drift;}
-      else if(phase<3.){center=vec2(.574,.421);width=.42-.295*drift;}
-      else {center=vec2(.511,.352);width=.81+.18*drift;}
-      uv=center+(uv-.5)*width*vec2(1.,.652);
-      #endif
       float gray=texture2D(reel,uv).r;
       vec2 px=vec2(.0062,.0083);
       float veil=(texture2D(reel,uv+px).r+texture2D(reel,uv-px).r+
                   texture2D(reel,uv+vec2(px.x,-px.y)).r+texture2D(reel,uv+vec2(-px.x,px.y)).r)*.25;
       gray=mix(gray,veil,.42)+.09*max(0.,veil-.42);
-      #ifdef LANTERN
-      gray=pow(max(gray,.001),.82)*1.41;
-      #endif
       vec2 screen=st*vec2(412.,309.);
       float grit=gritAt(floor(screen),frame);
       float grain=gritAt(floor(screen*1.81),frame+14.);
@@ -2126,7 +2191,6 @@ if(id===9){
       gray+=(.143*grit+.105*grain+.19*scratch-.34*dirt)*smoothstep(.0,.11,gray);
       gl_FragColor=vec4(max(gray,0.)*vec3(1.,.965,.875),1.);
     }`,`varying vec2 st;varying vec3 w;void main(){st=uv;vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`);
-  if(typeof projecting!=='undefined')filmSurface.defines.LANTERN=1;
   scene.add(basic(new T.PlaneGeometry(5.93,4.46),filmSurface,0,2.69,-5.016));
   const dust=[];
   for(let i=0;i<510;i++){

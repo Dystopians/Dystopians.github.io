@@ -17,4 +17,13 @@ Train: the inverted Las Meninas image was supplied by the artist.
 
 Three.js r160 © Three.js Authors, MIT. See LICENSE-three.txt.
 
-Silent projection based on the supplied painting.
+Cinema / A fondo — Jorge Luis Borges, TVE, 26 May 1980.
+Interviewer: Joaquín Soler Serrano. Interviewee: Jorge Luis Borges.
+RTVE archive: https://www.rtve.es/play/videos/a-fondo/entrevista-jorge-luis-borges-fondo-1980/1058440/
+Source copy: https://archive.org/details/30anossinjorgeluisborges
+The uploaded item is marked CC BY-NC-ND 4.0. https://creativecommons.org/licenses/by-nc-nd/4.0/
+The site owner obtained separate permission for public use of this edited excerpt. No redistribution rights are granted here.
+Source interval 02:25.30–03:21.30 of that copy. Reframed without the corner ident,
+monochrome, soft focus, 10 fps. Picture dissolve and crossfaded source room tone at the loop.
+Gate, dust and grain during projection. Projector filtering and room echo rendered in advance.
+No synthetic voice or generated interview footage.
