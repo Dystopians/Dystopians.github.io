@@ -38,6 +38,9 @@ main:
       - title: "原创作品"
         column: 1
         items:
+          - title: "博尔赫斯之死"
+            note: "第一人称空间探索"
+            url: /three-borges/
           - title: "Byte Fisher"
             note: "像素钓鱼"
             url: /byte-fisher/build/

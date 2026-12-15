@@ -1,0 +1,20 @@
+《博尔赫斯之死》 / LA MUERTE DE BORGES
+Fictional interactive installation • noncommercial art research
+
+Hidden scan: Tomb of San Gennaro and Mosaics
+© Global Digital Heritage — Creative Commons Attribution-NonCommercial 4.0
+https://sketchfab.com/GlobalDigitalHeritage
+https://sketchfab.com/3d-models/tomb-of-san-gennaro-and-mosaics-8ed34da0eaf6434c913b3dd417652efd
+https://creativecommons.org/licenses/by-nc/4.0/
+Collaborators credited by the author: Zamani Project, Università degli Studi di Napoli L’Orientale, Administration of the Catacombe di Napoli.
+Source collection: Objaverse, Allen Institute for AI
+https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-140/8ed34da0eaf6434c913b3dd417652efd.glb
+GLB SHA-256 dfc0d70192bda1d1250b7f996aa90ba61f66cecf62d543dadf1f38fdb54bf24d
+Adaptation: coordinates transformed and scaled, vertex data quantized, index buffers repacked, UVs localized by texture tile. Original texture atlas images retained in the source project. Web and standalone copies use WebP at native resolution and a spatially reordered, losslessly compressed index and vertex layout. A second vertex-coloured mesh is derived for preview through distant doorways. Walkable bounds, a fictional threshold and color grading added. The scan is not Borges’s grave. No endorsement implied.
+
+Cinema audience: two photographic contact sheets of fictional adult spectators, generated with OpenAI image generation.
+Train: the inverted Las Meninas image was supplied by the artist.
+
+Three.js r160 © Three.js Authors, MIT. See LICENSE-three.txt.
+
+Silent projection based on the supplied painting.
